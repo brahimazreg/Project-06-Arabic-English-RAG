@@ -1,0 +1,22 @@
+[project]
+name = "project-06-arabic-english-rag"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "chromadb>=1.5.9",
+    "docx2txt>=0.9",
+    "langchain-chroma>=1.2.0",
+    "langchain-cohere>=0.6.0",
+    "langchain-community>=0.4.2",
+    "langchain-groq>=1.2.1",
+    "pypdf>=7.3.1",
+    "python-docx>=1.2.0",
+    "python-dotenv>=1.2.4",
+    "sentence-transformers>=6.3.0",
+    "streamlit>=1.68.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

@@ -1,0 +1,62 @@
+ARABIC-ENGLISH RAG TEST DOCUMENT
+Language: English
+Purpose: Synthetic sample text for testing document ingestion, chunking, embeddings, and semantic retrieval.
+Note: This is educational test content, not a scientific or legal reference.
+
+============================================================
+SECTION 1 — ARTIFICIAL INTELLIGENCE IN EDUCATION
+============================================================
+
+Artificial intelligence (AI) is changing how students learn and how teachers prepare lessons. An educational platform can use AI to recommend exercises based on a learner's previous answers. If a student repeatedly makes mistakes in fractions, the platform may suggest simpler examples and then gradually introduce more difficult problems.
+
+AI can also help teachers organize learning materials, generate practice questions, and identify topics that need more explanation. However, an AI system should support teachers rather than replace their professional judgment. Teachers understand classroom context, motivation, and individual needs in ways that an automated system may not.
+
+There are risks to consider. A system may produce incorrect explanations, reflect bias in its training data, or collect more personal information than necessary. Schools should check the accuracy of generated material, protect student data, explain when AI is being used, and ensure that students can ask a human teacher for help.
+
+A useful principle is that educational AI should be transparent, accessible, and supervised by people. Its success should be measured by whether it improves understanding and learning outcomes, not simply by how much technology is used.
+
+============================================================
+SECTION 2 — RENEWABLE ENERGY
+============================================================
+
+Renewable energy comes from sources that are naturally replenished, such as sunlight, wind, moving water, and geothermal heat. Solar panels convert sunlight into electricity, while wind turbines use moving air to turn a generator. Hydropower produces electricity from flowing or falling water.
+
+Renewable energy can reduce greenhouse gas emissions when it replaces electricity generated from fossil fuels. It can also diversify energy supplies and reduce dependence on imported fuels. The environmental impact is not zero: projects require land and materials, and their construction can affect local ecosystems. Careful planning is therefore important.
+
+Solar and wind power are variable because sunlight and wind conditions change. Electricity systems can manage this variability through energy storage, stronger transmission networks, flexible demand, and a mix of different energy sources. Batteries can store electricity when production is high and release it when production is lower.
+
+The best energy strategy depends on local geography, costs, infrastructure, and community needs. Comparing technologies should include their full life-cycle impacts rather than looking only at the price of producing electricity.
+
+============================================================
+SECTION 3 — WATER CONSERVATION
+============================================================
+
+Fresh water is essential for health, agriculture, industry, and natural ecosystems. Although water covers much of the planet, only a small share is readily available as fresh water for human use. Population growth, pollution, inefficient irrigation, and changing rainfall patterns can increase pressure on water supplies.
+
+Households can conserve water by repairing leaking taps, installing efficient showerheads, running washing machines with full loads, and choosing plants that need less irrigation. Farmers can use drip irrigation to deliver water close to plant roots and reduce losses from evaporation. Cities can detect leaks in distribution networks and reuse appropriately treated wastewater for some purposes.
+
+Water conservation is not only about using less water. It also involves protecting rivers, wetlands, and groundwater from contamination. Chemicals, untreated sewage, and excess fertilizer can make water unsafe and damage aquatic habitats.
+
+Effective water management combines reliable data, maintenance, public education, fair rules, and long-term planning. The appropriate solution differs between regions because climate, infrastructure, and local water sources are different.
+
+============================================================
+SECTION 4 — CYBERSECURITY AND STRONG PASSWORDS
+============================================================
+
+Cybersecurity is the practice of protecting computers, networks, accounts, and information from unauthorized access or damage. Common threats include phishing messages, malicious software, stolen passwords, and fraudulent websites.
+
+A strong password should be long, unique, and difficult to guess. Reusing the same password across several services creates risk: if one service is compromised, attackers may try the exposed password on other accounts. A password manager can help users create and store different passwords securely.
+
+Multi-factor authentication adds another layer of protection. In addition to a password, a service may request a code, an approval on a trusted device, or a hardware security key. Users should also install software updates, back up important files, and verify unexpected requests for money or confidential information.
+
+Organizations need clear security policies, staff training, access controls, and an incident response plan. Cybersecurity is an ongoing process: technology, threats, and user behavior change over time, so protections must be reviewed regularly.
+
+============================================================
+SECTION 5 — HEALTHY SLEEP HABITS
+============================================================
+
+Sleep supports memory, attention, mood, and general health. A regular sleep schedule can help the body maintain a stable daily rhythm. Many people find it useful to go to bed and wake up at approximately the same time each day, including weekends.
+
+A quiet, dark, and comfortable bedroom can make it easier to sleep. Limiting bright screens close to bedtime, avoiding large meals late at night, and reducing caffeine in the afternoon or evening may also help some people. Daytime physical activity and exposure to natural light can support a healthy sleep routine.
+
+Sleep needs vary with age and from person to person. Persistent difficulty sleeping, loud snoring with breathing interruptions, or severe daytime sleepiness may deserve discussion with a qualified healthcare professional. General sleep tips are not a substitute for individual medical advice.
