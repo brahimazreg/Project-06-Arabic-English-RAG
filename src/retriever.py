@@ -1,14 +1,10 @@
-import chromadb
+
 from src.embeddings import embedding_question
-
-chroma_client = chromadb.PersistentClient(path="chroma_db")
-
-collection = chroma_client.get_or_create_collection(
-    name="rag_collection_Arabic_English"
-)
+from src.vector_store import collection
+from config import TOP_K_RESULT
 
 
-def retrieve_question(question, top_k=15):
+def retrieve_question(question, top_k=TOP_K_RESULT):
     """Retrieve the most relevant chunks from ChromaDB."""
 
     if not isinstance(top_k, int) or top_k <= 0:
@@ -19,7 +15,6 @@ def retrieve_question(question, top_k=15):
     if total_documents == 0:
         return []
 
-    # Avoid requesting more results than the collection contains.
     n_results = min(top_k, total_documents)
 
     vector_question = embedding_question(question)
@@ -40,7 +35,7 @@ def retrieve_question(question, top_k=15):
     ):
         retrieved_chunks.append({
             "content": document,
-            "metadata": metadata,
+            "metadata": metadata or {},
             "distance": distance
         })
 

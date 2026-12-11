@@ -1,7 +1,7 @@
 import chromadb
 
 from config import VECTOR_STORE_PATH
-import os 
+ 
 chroma_client = chromadb.PersistentClient(
     path=VECTOR_STORE_PATH
 )
