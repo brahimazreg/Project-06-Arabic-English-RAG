@@ -1,20 +1,28 @@
 
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
 from src.generator import answer_question
+from src.ingestion_pipeline import initialize_vector_store
 
 
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    # Initialize the vector database at application startup
+    initialize_vector_store()
+    yield
 
 
 app = FastAPI(
     title="Arabic-English RAG Assistant",
     description="A bilingual AI assistant that answers questions using uploaded documents.",
-    version="1.0.0"
+    version="1.0.0",
+    lifespan=lifespan
 )
 
 
-# Request model
 class QuestionRequest(BaseModel):
     question: str = Field(
         ...,
@@ -24,7 +32,6 @@ class QuestionRequest(BaseModel):
     )
 
 
-# Response model
 class AnswerResponse(BaseModel):
     question: str
     answer: str
@@ -32,21 +39,16 @@ class AnswerResponse(BaseModel):
 
 @app.get("/")
 def home():
-    return {
-        "message": "Arabic-English RAG Assistant is running!"
-    }
+    return {"message": "Arabic-English RAG Assistant is running!"}
 
 
 @app.get("/health")
 def health_check():
-    return {
-        "status": "healthy"
-    }
+    return {"status": "healthy"}
 
 
 @app.post("/ask", response_model=AnswerResponse)
 def ask_question(request: QuestionRequest):
-
     question = request.question.strip()
 
     if not question:
@@ -57,16 +59,15 @@ def ask_question(request: QuestionRequest):
 
     try:
         answer = answer_question(question)
-
         return {
             "question": question,
             "answer": answer
         }
-
-    except Exception:
-       
+    except Exception as e:
+        print(f"Error processing question: {e}")
         raise HTTPException(
             status_code=500,
             detail="An internal error occurred while processing your question."
         )
+
 
