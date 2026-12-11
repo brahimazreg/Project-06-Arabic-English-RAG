@@ -1,13 +1,15 @@
-
 import chromadb
 
-chroma_client = chromadb.PersistentClient(path="chroma_db")
+from config import VECTOR_STORE_PATH
+import os 
+chroma_client = chromadb.PersistentClient(
+    path=VECTOR_STORE_PATH
+)
 
 collection = chroma_client.get_or_create_collection(
     name="rag_collection_Arabic_English",
     metadata={"hnsw:space": "cosine"}
 )
-
 
 def store_vectors_in_chromadb(chunks, vectors, ids):
     """
@@ -36,8 +38,8 @@ def store_vectors_in_chromadb(chunks, vectors, ids):
     collection.upsert(
         ids=ids,
         embeddings=vectors,
-        documents=[chunk.page_content for chunk in chunks],
-        metadatas=[chunk.metadata for chunk in chunks]
+        documents=documents,
+        metadatas=metadatas
     )
 
     return f"{len(chunks)} vectors saved in ChromaDB."

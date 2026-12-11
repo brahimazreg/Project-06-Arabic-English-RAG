@@ -10,7 +10,11 @@ LLM_MODEL_NAME="openai/gpt-oss-120b"
 EMBEDDING_MODEL_NAME = "embed-multilingual-v3.0"
 
 # path vector store
-VECTOR_STORE_PATH=os.path.join("chromadb")
+VECTOR_STORE_PATH = os.getenv(
+    "CHROMA_DB_PATH",
+    "chroma_db"
+)
+
 # path data file
 PATH_DATA_FILE = os.path.join("data")
 
