@@ -1,104 +1,142 @@
-## December 10, 2026 – Arabic-English RAG Project
+# Project 06 — Arabic-English RAG
 
-### 1. Test Documents Preparation
+## Project Overview
 
-- Created two synthetic test documents:
-  - `english_test.txt`
-  - `arabic_test.txt`
-- Both documents cover five subjects:
-  - Artificial Intelligence in Education
-  - Renewable Energy
-  - Water Conservation
-  - Cybersecurity
-  - Healthy Sleep Habits
-- Prepared the documents to test Arabic-English semantic retrieval.
-- Planned to convert the TXT documents into PDF and DOCX formats to test document loading in `ingestion.py`.
+Build a bilingual Retrieval-Augmented Generation (RAG) application that answers questions in Arabic and English using information retrieved from uploaded documents.
 
-### 2. Retriever Understanding
+## Current Status — 10 December 2026
 
-Reviewed and understood the implementation of `retrieve_question()` in `retriever.py`.
+**Completed: Core RAG prototype**
 
-Key concepts learned:
+- [x] Created synthetic Arabic and English test documents.
+- [x] Implemented document ingestion: TXT, PDF, DOCX.
+- [x] Implemented document chunking.
+- [x] Integrated Cohere multilingual embeddings.
+- [x] Integrated ChromaDB vector storage.
+- [x] Implemented semantic retrieval.
+- [x] Integrated Groq LLM using LangChain.
+- [x] Implemented bilingual prompt instructions.
+- [x] Created interactive command-line application (`main.py`).
+- [x] Tested English question → English answer.
+- [x] Tested Arabic question → Arabic answer.
+- [x] Demonstrated cross-language retrieval.
+- [x] Tested questions outside the knowledge base.
+- [x] Created GitHub repository.
+- [x] Added `.gitignore` and MIT license.
+- [x] Committed and pushed project to GitHub.
 
-- `embedding_question(question)`: Converts the user's question into a numerical embedding using Cohere.
-- `collection.query()`: Performs semantic similarity search in ChromaDB.
-- `query_embeddings`: Passes the question embedding to ChromaDB.
-- `n_results=top_k`: Specifies the number of relevant chunks to retrieve.
-- `results["documents"][0]`: Extracts the retrieved document chunks.
-- `return documents`: Returns the retrieved chunks for the next stage of the RAG pipeline.
+**GitHub repository:**
 
-Understood the difference between embedding generation and semantic retrieval.
+https://github.com/brahimazreg/Project-06-Arabic-English-RAG
 
-### 3. Current Project Status
+## Existing Project Architecture
 
-- Document chunking: Implemented.
-- Cohere embeddings: Implemented and tested.
-- ChromaDB vector storage: Implemented.
-- Semantic retrieval: Implemented.
-- Test documents: Created (Arabic and English TXT files).
-- LLM generation: Pending.
-- Complete RAG pipeline: Pending.
+```text
+Project-06-Arabic-English-RAG/
+│
+├── data/
+├── src/
+│   ├── ingestion.py
+│   ├── splitters.py
+│   ├── embeddings.py
+│   ├── vector_store.py
+│   ├── retriever.py
+│   └── generator.py
+│
+├── tests/
+├── config.py
+├── main.py
+├── progress.md
+├── pyproject.toml
+├── uv.lock
+└── .gitignore
+```
 
-### 4. Tasks for Next Session
+## Next Development Phase — FastAPI, Streamlit and Deployment
 
-1. Convert the Arabic and English TXT documents into PDF and DOCX formats.
-2. Place the test documents inside the `data/` directory.
-3. Test document ingestion for TXT, PDF, and DOCX formats.
-4. Verify that document chunks are correctly stored in ChromaDB.
-5. Test semantic retrieval using English questions.
-6. Test semantic retrieval using Arabic questions.
-7. Test cross-language retrieval:
-   - Arabic questions against English documents.
-   - English questions against Arabic documents.
-8. Review and improve retrieval results.
-9. Implement the LLM generation component in `generator.py`.
-10. Connect retrieval and generation into a complete RAG pipeline.
+### Phase 1: FastAPI Backend
 
-### Next Milestone
+- [ ] Install FastAPI and Uvicorn.
+- [ ] Create `api.py` or an `api/` package.
+- [ ] Create a Pydantic request model for user questions.
+- [ ] Implement a `/ask` POST endpoint.
+- [ ] Connect the endpoint to `answer_question()` from `src/generator.py`.
+- [ ] Implement error handling.
+- [ ] Test endpoints using FastAPI Swagger UI (`/docs`).
 
-**Validate document ingestion and semantic retrieval using Arabic and English documents in TXT, PDF, and DOCX formats.**
+### Phase 2: Streamlit Frontend
 
-After validating retrieval, proceed with LLM integration and answer generation.
+- [ ] Install Streamlit and Requests.
+- [ ] Create `app.py`.
+- [ ] Build a simple chat interface.
+- [ ] Support Arabic and English questions.
+- [ ] Display generated answers.
+- [ ] Display source filenames.
+- [ ] Connect Streamlit to the FastAPI `/ask` endpoint.
+- [ ] Test the complete frontend/backend integration.
 
-Arabic-English RAG – Testing progress
-Document ingestion
+### Phase 3: Application Testing
 
-TXT, PDF and DOCX
+- [ ] Test English questions.
+- [ ] Test Arabic questions.
+- [ ] Test cross-language retrieval and generation.
+- [ ] Test out-of-domain questions.
+- [ ] Test API errors and empty responses.
+- [ ] Verify source attribution.
 
-Passed
+### Phase 4: Deployment
 
-Document splitting
+- [ ] Choose hosting platforms for FastAPI and Streamlit.
+- [ ] Prepare production dependencies.
+- [ ] Configure API keys as deployment environment variables.
+- [ ] Configure persistent vector database storage or a suitable hosted vector database.
+- [ ] Deploy FastAPI.
+- [ ] Deploy Streamlit.
+- [ ] Configure the frontend to use the deployed backend URL.
+- [ ] Test the public application.
 
-Chunk generation
+### Phase 5: Portfolio Preparation
 
-Passed
+- [ ] Write a professional README.
+- [ ] Add the system architecture diagram.
+- [ ] Add screenshots of the application.
+- [ ] Document installation and usage.
+- [ ] Document technologies and project objectives.
+- [ ] Add deployment link.
+- [ ] Document known limitations and future improvements.
 
-Cohere embeddings
+## Important Technical Notes
 
-Arabic and English embeddings
+- Existing RAG pipeline should be reused rather than rewritten.
+- `.env`, `.venv/`, and `chroma_db/` must not be committed.
+- Never expose Groq or Cohere API keys in GitHub.
+- Current test documents contain repeated content across formats, which can affect retrieval ranking.
+- Similarity filtering and duplicate detection remain possible future improvements.
+- Ensure the vector database is available after deployment; local storage must not be assumed to persist on hosting platforms.
 
-Passed
+## Tomorrow's Starting Point
 
-ChromaDB vector storage
+1. Open the project in VS Code.
+2. Activate the existing virtual environment.
+3. Pull the latest GitHub changes.
+4. Install FastAPI and Uvicorn.
+5. Start building and testing the FastAPI backend.
+6. Continue with Streamlit only after the backend works.
 
-103 records; upsert verified
+### GitHub workflow
 
-Passed
+Before starting:
 
-Semantic retrieval
+```powershell
+git pull origin main
+```
 
-English, Arabic and cross-language
+After completing a development milestone:
 
-Pending
+```powershell
+git add .
+git commit -m "Add FastAPI backend"
+git push
+```
 
-LLM generation
-
-generator.py
-
-Pending
-
-Complete RAG pipeline
-
-Connect all components
-
-Pending
+**Next immediate task:** Build and test the FastAPI backend without changing the existing RAG pipeline.
